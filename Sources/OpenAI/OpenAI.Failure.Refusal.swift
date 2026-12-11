@@ -1,0 +1,49 @@
+import Byte
+public import Coder
+public import HTTP
+public import HTTP_Router
+public import IETF_RFC_9110
+
+extension OpenAI.Failure {
+    @frozen public struct Refusal: Sendable {
+        public init() {}
+    }
+}
+
+extension OpenAI.Failure.Refusal: Coding {
+    public typealias Input = HTTP.Router.Response
+
+    public typealias Output = OpenAI.Failure
+
+    public typealias Buffer = HTTP.Router.Response
+
+    public typealias Failure = HTTP.Router.Error
+
+    public typealias Body = Never
+
+    public func parse(_ input: inout HTTP.Router.Response) throws(HTTP.Router.Error) -> OpenAI.Failure {
+        guard input.status.isClientError || input.status.isServerError else { throw .mismatch }
+        let body: OpenAI.Error?
+        do throws(OpenAI.Decode.Error) {
+            body = try input.content.map { content throws(OpenAI.Decode.Error) in
+                try OpenAI.Error(bytes: content.map(\.bitPattern))
+            }
+        } catch {
+            body = nil
+        }
+        input.content = nil
+        return .refused(body, input.status)
+    }
+
+    public func serialize(_ output: OpenAI.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
+        guard case .refused(let error, let status) = output else { throw .unprintable }
+        buffer.status = status
+        buffer.headers.remove(.contentType)
+        guard let error else {
+            buffer.content = nil
+            return
+        }
+        buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
+        buffer.content = error.bytes.map(Byte.init(bitPattern:))
+    }
+}
