@@ -38,7 +38,7 @@ extension OpenAI.Chat.Completions.Completion.Test.Unit {
             """#
         #expect(completion.json == (try json(expected)))
         #expect(completion.choices.first?.finishReason == .stop)
-        #expect(completion.usage == .init(promptTokens: 19, completionTokens: 10, totalTokens: 29))
+        #expect(completion.usage == .init(prompt: 19, completion: 10, total: 29))
     }
 
     @Test

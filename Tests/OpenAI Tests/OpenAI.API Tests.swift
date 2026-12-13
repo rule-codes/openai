@@ -32,7 +32,7 @@ extension OpenAI.API {
         created: 1_694_268_190,
         model: "gpt-test",
         choices: [.init(index: 0, message: .init(content: "Hi."), finishReason: .stop)],
-        usage: .init(promptTokens: 9, completionTokens: 2, totalTokens: 11)
+        usage: .init(prompt: 9, completion: 2, total: 11)
     )
 
     static func content(_ request: HTTP.Router.Request) -> String {

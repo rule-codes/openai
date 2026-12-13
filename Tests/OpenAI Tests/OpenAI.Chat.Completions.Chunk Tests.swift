@@ -69,7 +69,7 @@ extension OpenAI.Chat.Completions.Chunk.Test.Unit {
             #"{"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"m","choices":[],"usage":{"prompt_tokens":19,"completion_tokens":10,"total_tokens":29}}"#
         let chunk = try Completions.Chunk(bytes: bytes(data))
         #expect(chunk.choices.isEmpty)
-        #expect(chunk.usage == .init(promptTokens: 19, completionTokens: 10, totalTokens: 29))
+        #expect(chunk.usage == .init(prompt: 19, completion: 10, total: 29))
         #expect(text(chunk.bytes) == data)
     }
 }

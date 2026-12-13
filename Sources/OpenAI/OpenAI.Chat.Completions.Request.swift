@@ -13,7 +13,7 @@ extension OpenAI.Chat.Completions {
 
         public var stream: Bool?
 
-        public var streamOptions: OpenAI.Chat.Completions.Stream.Options?
+        public var options: OpenAI.Chat.Completions.Stream.Options?
 
         public var maxCompletionTokens: Cardinal?
 
@@ -27,14 +27,14 @@ extension OpenAI.Chat.Completions {
             stream: Bool? = nil,
             maxCompletionTokens: Cardinal? = nil,
             temperature: Double? = nil,
-            streamOptions: OpenAI.Chat.Completions.Stream.Options? = nil
+            options: OpenAI.Chat.Completions.Stream.Options? = nil
         ) {
             self.model = model
             self.messages = messages
             self.tools = tools
             self.toolChoice = toolChoice
             self.stream = stream
-            self.streamOptions = streamOptions
+            self.options = options
             self.maxCompletionTokens = maxCompletionTokens
             self.temperature = temperature
         }
@@ -62,9 +62,9 @@ extension OpenAI.Chat.Completions.Request {
         }
         self.stream = try fields.bool("stream")
         if let value = fields["stream_options"] {
-            self.streamOptions = try .init(json: value)
+            self.options = try .init(json: value)
         } else {
-            self.streamOptions = nil
+            self.options = nil
         }
         self.maxCompletionTokens = try fields.cardinal("max_completion_tokens")
         self.temperature = try fields.double("temperature")
@@ -83,7 +83,7 @@ extension OpenAI.Chat.Completions.Request {
         if let tools { fields.append(("tools", .array(.init(tools.map(\.json))))) }
         if let toolChoice { fields.append(("tool_choice", toolChoice.json)) }
         if let stream { fields.append(("stream", .bool(stream))) }
-        if let streamOptions { fields.append(("stream_options", streamOptions.json)) }
+        if let options { fields.append(("stream_options", options.json)) }
         if let maxCompletionTokens { fields.append(("max_completion_tokens", OpenAI.Decode.json(maxCompletionTokens))) }
         if let temperature { fields.append(("temperature", .number(.init(temperature)))) }
         return .object(.init(fields))

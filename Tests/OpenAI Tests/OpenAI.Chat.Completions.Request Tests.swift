@@ -90,7 +90,7 @@ extension OpenAI.Chat.Completions.Request.Test.Unit {
             stream: true,
             maxCompletionTokens: 256,
             temperature: 0.7,
-            streamOptions: .init(includeUsage: true)
+            options: .init(includeUsage: true)
         )
         #expect(request == expected)
         #expect(request.messages.map(\.role) == [.system, .user, .assistant, .tool])
