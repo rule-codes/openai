@@ -14,10 +14,15 @@ let package = Package(
     products: [
         .library(name: "OpenAI", targets: ["OpenAI"]),
         .library(name: "OpenAI HTTP Client", targets: ["OpenAI HTTP Client"]),
+        .library(name: "OpenAI Language Model", targets: ["OpenAI Language Model"]),
         .library(name: "OpenAI Test Support", targets: ["OpenAI Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "OpenAI HTTP Client: the origin and the bearer key over http-client")
+        .trait(name: "HTTPClient", description: "OpenAI HTTP Client: the origin and the bearer key over http-client"),
+        .trait(
+            name: "LanguageModel",
+            description: "OpenAI Language Model: a model of language-model served in the Chat Completions wire format"
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -36,6 +41,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
+        .package(url: "https://github.com/rule-codes/language-model", branch: "main"),
+        .package(url: "https://github.com/rule-codes/time", branch: "main"),
     ],
     targets: [
         .target(
@@ -71,6 +78,15 @@ let package = Package(
             ]
         ),
         .target(
+            name: "OpenAI Language Model",
+            dependencies: [
+                .target(name: "OpenAI"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "Language Model", package: "language-model"),
+            ]
+        ),
+        .target(
             name: "OpenAI Test Support",
             dependencies: [
                 .target(name: "OpenAI")
@@ -93,6 +109,17 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "OpenAI Language Model Tests",
+            dependencies: [
+                .target(name: "OpenAI"),
+                .target(name: "OpenAI Language Model"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Language Model", package: "language-model"),
+                .product(name: "Language Model Test Support", package: "language-model"),
+                .product(name: "Time", package: "time"),
             ]
         ),
     ],
