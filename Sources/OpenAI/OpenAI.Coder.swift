@@ -18,7 +18,7 @@ extension OpenAI.Coder: JSON.Coding {
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Value {
-        let json = try JSON.Serialized<JSON>().parse(&input)
+        let json = try JSON.coder.parse(&input)
         do throws(OpenAI.Decode.Error) {
             return try Value(json: json.value)
         } catch {
